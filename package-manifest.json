@@ -8,7 +8,7 @@
     "package-manifest.json"
   ],
   "payloadFiles": 1341,
-  "totalPayloadBytes": 189227345,
+  "totalPayloadBytes": 189229211,
   "files": [
     {
       "path": ".nojekyll",
@@ -6682,8 +6682,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 11363,
-      "sha256": "5d847e203db52b22682e5d620f275a09e9e35de84d11ac09160cc9cef3a3f0ce"
+      "bytes": 13229,
+      "sha256": "a786602ed479827f6e2f5a065993df6c9ac7c89bf91a86419be1203ce773a978"
     },
     {
       "path": "local-ui.css",

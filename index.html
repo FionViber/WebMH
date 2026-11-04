@@ -1,1 +1,158 @@
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex, nofollow"><title>Protected Page</title><script type=module>function e(e){return Uint8Array.from(atob(e),e=>e.charCodeAt(0))}var t,n;function r(e){let t=document.querySelector(e);if(t)return t;throw Error(`No element found with selector: `+e)}var i=r(`#pwd`),a=r(`#msg`),o=r(`form`),s=r(`#toggle-password`),c=r(`#unlock`),l=r(`#language`),u={en:{title:`Protected Page`,protected:`This page is password protected.`,password:`Password`,showPassword:`Show`,hidePassword:`Hide`,showPasswordLabel:`Show password`,hidePasswordLabel:`Hide password`,unlock:`Unlock`,unlocking:`Unlocking…`,wrongPassword:`Incorrect password. Try again.`,missingPayload:`The encrypted content is missing or invalid.`,missingCrypto:`This browser does not support decryption.`,language:`Language`},"zh-CN":{title:`受密码保护的页面`,protected:`此页面受密码保护。`,password:`输入密码`,showPassword:`显示`,hidePassword:`隐藏`,showPasswordLabel:`显示密码`,hidePasswordLabel:`隐藏密码`,unlock:`解锁`,unlocking:`正在解锁…`,wrongPassword:`密码不正确，请重试。`,missingPayload:`加密内容缺失或无效。`,missingCrypto:`此浏览器不支持解密。`,language:`语言`}},d=document.documentElement.lang===`zh-CN`?`zh-CN`:`en`,f=`protected`,p=!1,m=!1;function h(){let e=u[d];document.documentElement.lang=d,document.title=e.title,l.value=d,l.setAttribute(`aria-label`,e.language),a.textContent=e[f],a.classList.toggle(`error`,f!==`protected`),i.placeholder=e.password,i.setAttribute(`aria-label`,e.password),i.setAttribute(`aria-invalid`,String(f===`wrongPassword`)),i.disabled=p||!m;let t=i.type===`text`;s.textContent=t?e.hidePassword:e.showPassword,s.setAttribute(`aria-label`,t?e.hidePasswordLabel:e.showPasswordLabel),s.setAttribute(`aria-pressed`,String(t)),s.disabled=p||!m,c.value=p?e.unlocking:e.unlock,c.disabled=p||!m,o.setAttribute(`aria-busy`,String(p))}l.addEventListener(`change`,()=>{d=l.value===`zh-CN`?`zh-CN`:`en`,h()}),s.addEventListener(`click`,()=>{i.type=i.type===`password`?`text`:`password`,h(),i.focus()}),i.addEventListener(`input`,()=>{f===`wrongPassword`&&(f=`protected`,h())}),h();var g,_,v,y,b=((t=window.crypto)==null?void 0:t.subtle)||((n=window.crypto)==null?void 0:n.webkitSubtle);document.addEventListener(`DOMContentLoaded`,async()=>{if(!b){f=`missingCrypto`,h();return}let t=document.querySelector(`pre[data-i]`);try{if(!(t!=null&&t.textContent))throw Error(`Missing payload`);y=Number(t.dataset.i);let n=e(t.textContent.trim());g=n.slice(0,32),_=n.slice(32,48),v=n.slice(48)}catch(e){f=`missingPayload`,h();return}if(m=!0,h(),location.hash){let e=location.href.split(`#`);i.value=e[1],history.replaceState(null,``,e[0])}sessionStorage.k||i.value?await x():i.focus()}),o.addEventListener(`submit`,async e=>{e.preventDefault(),await x()});async function x(){if(!(!m||p)){p=!0,f=`protected`,h(),await new Promise(e=>setTimeout(e,60));try{let e=await w({salt:g,iv:_,ciphertext:v,iterations:y},i.value);document.write(e),document.close()}catch(e){sessionStorage.k?sessionStorage.removeItem(`k`):f=`wrongPassword`,p=!1,i.value=``,h(),i.focus()}}}async function S(e,t,n){let r=new TextEncoder,i=await b.importKey(`raw`,r.encode(t),`PBKDF2`,!1,[`deriveKey`]);return await b.deriveKey({name:`PBKDF2`,salt:e,iterations:n,hash:`SHA-256`},i,{name:`AES-GCM`,length:256},!0,[`decrypt`])}async function C(e){return b.importKey(`jwk`,e,`AES-GCM`,!0,[`decrypt`])}async function w({salt:e,iv:t,ciphertext:n,iterations:r},i){let a=new TextDecoder,o=sessionStorage.k?await C(JSON.parse(sessionStorage.k)):await S(e,i,r),s=new Uint8Array(await b.decrypt({name:`AES-GCM`,iv:t},o,n));if(!s)throw`Malformed data`;return sessionStorage.k=JSON.stringify(await b.exportKey(`jwk`,o)),a.decode(s)}</script><style>*,:before,:after{box-sizing:border-box;border:0}html{-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue,Arial,sans-serif;line-height:1.5}body{line-height:inherit;margin:0}a{color:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}button,input{font-family:inherit;font-size:100%;line-height:inherit;color:inherit;margin:0;padding:0}button{text-transform:none;-webkit-appearance:button}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}p{margin:0}input::-moz-placeholder{opacity:1}input:-ms-placeholder-shown{opacity:1}input::-ms-input-placeholder{opacity:1}input::placeholder{opacity:1}:disabled{cursor:default}svg{vertical-align:middle;display:block}[hidden]{display:none}:root{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light;color:#202124;font-synthesis:none;-webkit-font-smoothing:antialiased;background:#f6f7f8;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif}body{min-width:280px;margin:0}main{min-height:100vh;align-items:center;justify-items:center;min-height:100svh;padding:88px 24px;display:grid}.box{background:#fff;border:1px solid #e7e9ec;border-radius:20px;width:100%;max-width:400px;padding:36px 32px 32px;box-shadow:0 4px 24px rgba(32,33,36,.016)}header{margin-bottom:28px}#msg{letter-spacing:-.025em;font-size:19px;font-weight:500;line-height:1.5}#msg.error{color:#bc3636}form{gap:12px;display:grid}.password-row{grid-template-columns:minmax(0,1fr) auto;gap:10px;display:grid}#pwd,#unlock,#toggle-password{border-radius:10px;width:100%;min-height:48px;font-family:inherit;font-size:15px;line-height:1.5;transition:border-color .15s,background-color .15s,box-shadow .15s}#pwd{color:#202124;background:#fff;border:1px solid #dfe2e6;padding:12px 14px;font-size:16px}#pwd::-ms-input-placeholder{color:#92979f;opacity:1}#pwd::placeholder{color:#92979f;opacity:1}#pwd:hover:not(:disabled){border-color:#b9bec6}#pwd:focus{border-color:#9098a3;outline:none;box-shadow:0 0 0 3px rgba(32,33,36,.035)}#pwd[aria-invalid=true]{border-color:#d89090}#unlock{color:#fff;cursor:pointer;background:#25272b;border:1px solid #25272b;padding:12px 16px;font-weight:500}#unlock:hover:not(:disabled){background:#3a3d43;border-color:#3a3d43}#unlock:active:not(:disabled){background:#151619}#unlock:disabled{opacity:.6;cursor:wait}#toggle-password{color:#39423d;cursor:pointer;background:#fff;border:1px solid #dfe2e6;min-width:76px;padding:12px 14px;font-size:13px;font-weight:500}#toggle-password:hover:not(:disabled){background:#f9faf9;border-color:#b9bec6}#toggle-password:disabled{opacity:.6;cursor:wait}#language{color:#61666e;cursor:pointer;background:#fff;border:1px solid #e2e5e9;border-radius:9px;max-width:calc(100% - 48px);min-height:36px;padding:6px 10px;font-family:inherit;font-size:13px;line-height:1.5;position:absolute;top:24px;right:24px}#unlock:focus-visible{outline-offset:3px;outline:2px solid #7c8796}#toggle-password:focus-visible{outline-offset:3px;outline:2px solid #7c8796}#language:focus-visible{outline-offset:3px;outline:2px solid #7c8796}.hidden{display:none!important}@media (max-width:480px){main{padding:80px 20px}.box{border-radius:16px;padding:30px 24px 24px}#msg{font-size:18px}#language{top:20px;right:20px}}@media (prefers-reduced-motion:reduce){#pwd,#unlock,#toggle-password{transition:none}}</style></head><body><select id=language aria-label=Language><option value=en lang=en>English</option><option value=zh-CN lang=zh-CN>简体中文</option></select><main><div class=box><header><p id=msg role=status aria-live=polite>This page is password protected.</p></header><form><div class=password-row><input type=password id=pwd name=pwd aria-label=Password placeholder=Password autocomplete=current-password spellcheck=false disabled> <button id=toggle-password type=button aria-label="Show password" aria-pressed=false disabled>Show</button></div><input id=unlock type=submit value=Unlock disabled></form></div></main><pre class="hidden" data-i="2e+6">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</pre></body></html>
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex, nofollow"><title>Protected Page</title><script type="module">function parse(s) { return Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
+function find(selector) {
+    const element = document.querySelector(selector);
+    if (element)
+        return element;
+    throw new Error('No element found with selector: ' + selector);
+}
+const pwd = find('#pwd');
+const msg = find('#msg');
+const form = find('form');
+const togglePassword = find('#toggle-password');
+const unlock = find('#unlock');
+const languageSelect = find('#language');
+const messages = {
+    en: {
+        title: 'Protected Page',
+        protected: 'This page is password protected.',
+        password: 'Password',
+        showPassword: 'Show',
+        hidePassword: 'Hide',
+        showPasswordLabel: 'Show password',
+        hidePasswordLabel: 'Hide password',
+        unlock: 'Unlock',
+        unlocking: 'Unlocking…',
+        wrongPassword: 'Incorrect password. Try again.',
+        missingPayload: 'The encrypted content is missing or invalid.',
+        missingCrypto: 'This browser does not support decryption.',
+        language: 'Language',
+    },
+    'zh-CN': {
+        title: '受密码保护的页面',
+        protected: '此页面受密码保护。',
+        password: '输入密码',
+        showPassword: '显示',
+        hidePassword: '隐藏',
+        showPasswordLabel: '显示密码',
+        hidePasswordLabel: '隐藏密码',
+        unlock: '解锁',
+        unlocking: '正在解锁…',
+        wrongPassword: '密码不正确，请重试。',
+        missingPayload: '加密内容缺失或无效。',
+        missingCrypto: '此浏览器不支持解密。',
+        language: '语言',
+    },
+};
+let language = document.documentElement.lang === 'zh-CN' ? 'zh-CN' : 'en';
+let message = 'protected';
+let busy = false;
+let ready = false;
+function render() {
+    const text = messages[language];
+    document.documentElement.lang = language;
+    document.title = text.title;
+    languageSelect.value = language;
+    languageSelect.setAttribute('aria-label', text.language);
+    msg.textContent = text[message];
+    msg.classList.toggle('error', message !== 'protected');
+    pwd.placeholder = text.password;
+    pwd.setAttribute('aria-label', text.password);
+    pwd.setAttribute('aria-invalid', String(message === 'wrongPassword'));
+    pwd.disabled = busy || !ready;
+    const passwordVisible = pwd.type === 'text';
+    togglePassword.textContent = passwordVisible ? text.hidePassword : text.showPassword;
+    togglePassword.setAttribute('aria-label', passwordVisible ? text.hidePasswordLabel : text.showPasswordLabel);
+    togglePassword.setAttribute('aria-pressed', String(passwordVisible));
+    togglePassword.disabled = busy || !ready;
+    unlock.value = busy ? text.unlocking : text.unlock;
+    unlock.disabled = busy || !ready;
+    form.setAttribute('aria-busy', String(busy));
+}
+languageSelect.addEventListener('change', () => {
+    language = languageSelect.value === 'zh-CN' ? 'zh-CN' : 'en';
+    render();
+});
+togglePassword.addEventListener('click', () => {
+    pwd.type = pwd.type === 'password' ? 'text' : 'password';
+    render();
+    pwd.focus();
+});
+pwd.addEventListener('input', () => {
+    if (message === 'wrongPassword') {
+        message = 'protected';
+        render();
+    }
+});
+render();
+let salt, iv, ciphertext, iterations;
+const subtle = window.crypto?.subtle ||
+    window.crypto?.webkitSubtle;
+document.addEventListener('DOMContentLoaded', async () => {
+    if (!subtle) {
+        message = 'missingCrypto';
+        render();
+        return;
+    }
+    const payload = document.querySelector('pre[data-i]');
+    try {
+        if (!payload?.textContent)
+            throw new Error('Missing payload');
+        iterations = Number(payload.dataset.i);
+        const bytes = parse(payload.textContent.trim());
+        salt = bytes.slice(0, 32);
+        iv = bytes.slice(32, 48);
+        ciphertext = bytes.slice(48);
+    }
+    catch {
+        message = 'missingPayload';
+        render();
+        return;
+    }
+    ready = true;
+    render();
+    pwd.focus();
+});
+form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    await decrypt();
+});
+async function decrypt() {
+    if (!ready || busy)
+        return;
+    busy = true;
+    message = 'protected';
+    render();
+    await new Promise((resolve) => setTimeout(resolve, 60));
+    try {
+        const decrypted = await decryptFile({ salt, iv, ciphertext, iterations }, pwd.value);
+        document.write(decrypted);
+        document.close();
+    }
+    catch {
+        message = 'wrongPassword';
+        busy = false;
+        pwd.value = '';
+        render();
+        pwd.focus();
+    }
+}
+async function deriveKey(salt, password, iterations) {
+    const encoder = new TextEncoder();
+    const baseKey = await subtle.importKey('raw', encoder.encode(password), 'PBKDF2', false, [
+        'deriveKey',
+    ]);
+    return await subtle.deriveKey({ name: 'PBKDF2', salt, iterations, hash: 'SHA-256' }, baseKey, { name: 'AES-GCM', length: 256 }, true, ['decrypt']);
+}
+async function importKey(key) {
+    return subtle.importKey('jwk', key, 'AES-GCM', true, ['decrypt']);
+}
+async function decryptFile({ salt, iv, ciphertext, iterations, }, password) {
+    const decoder = new TextDecoder();
+    const key = await deriveKey(salt, password, iterations);
+    const data = new Uint8Array(await subtle.decrypt({ name: 'AES-GCM', iv }, key, ciphertext));
+    if (!data)
+        throw 'Malformed data';
+    // If no exception were thrown, decryption succeded and we can save the key.
+    return decoder.decode(data);
+}
+</script><style>*,:before,:after{box-sizing:border-box;border:0}html{-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue,Arial,sans-serif;line-height:1.5}body{line-height:inherit;margin:0}a{color:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}button,input{font-family:inherit;font-size:100%;line-height:inherit;color:inherit;margin:0;padding:0}button{text-transform:none;-webkit-appearance:button}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}p{margin:0}input::-moz-placeholder{opacity:1}input:-ms-placeholder-shown{opacity:1}input::-ms-input-placeholder{opacity:1}input::placeholder{opacity:1}:disabled{cursor:default}svg{vertical-align:middle;display:block}[hidden]{display:none}:root{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light;color:#202124;font-synthesis:none;-webkit-font-smoothing:antialiased;background:#f6f7f8;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif}body{min-width:280px;margin:0}main{min-height:100vh;align-items:center;justify-items:center;min-height:100svh;padding:88px 24px;display:grid}.box{background:#fff;border:1px solid #e7e9ec;border-radius:20px;width:100%;max-width:400px;padding:36px 32px 32px;box-shadow:0 4px 24px rgba(32,33,36,.016)}header{margin-bottom:28px}#msg{letter-spacing:-.025em;font-size:19px;font-weight:500;line-height:1.5}#msg.error{color:#bc3636}form{gap:12px;display:grid}.password-row{grid-template-columns:minmax(0,1fr) auto;gap:10px;display:grid}#pwd,#unlock,#toggle-password{border-radius:10px;width:100%;min-height:48px;font-family:inherit;font-size:15px;line-height:1.5;transition:border-color .15s,background-color .15s,box-shadow .15s}#pwd{color:#202124;background:#fff;border:1px solid #dfe2e6;padding:12px 14px;font-size:16px}#pwd::-ms-input-placeholder{color:#92979f;opacity:1}#pwd::placeholder{color:#92979f;opacity:1}#pwd:hover:not(:disabled){border-color:#b9bec6}#pwd:focus{border-color:#9098a3;outline:none;box-shadow:0 0 0 3px rgba(32,33,36,.035)}#pwd[aria-invalid=true]{border-color:#d89090}#unlock{color:#fff;cursor:pointer;background:#25272b;border:1px solid #25272b;padding:12px 16px;font-weight:500}#unlock:hover:not(:disabled){background:#3a3d43;border-color:#3a3d43}#unlock:active:not(:disabled){background:#151619}#unlock:disabled{opacity:.6;cursor:wait}#toggle-password{color:#39423d;cursor:pointer;background:#fff;border:1px solid #dfe2e6;min-width:76px;padding:12px 14px;font-size:13px;font-weight:500}#toggle-password:hover:not(:disabled){background:#f9faf9;border-color:#b9bec6}#toggle-password:disabled{opacity:.6;cursor:wait}#language{color:#61666e;cursor:pointer;background:#fff;border:1px solid #e2e5e9;border-radius:9px;max-width:calc(100% - 48px);min-height:36px;padding:6px 10px;font-family:inherit;font-size:13px;line-height:1.5;position:absolute;top:24px;right:24px}#unlock:focus-visible{outline-offset:3px;outline:2px solid #7c8796}#toggle-password:focus-visible{outline-offset:3px;outline:2px solid #7c8796}#language:focus-visible{outline-offset:3px;outline:2px solid #7c8796}.hidden{display:none!important}@media (max-width:480px){main{padding:80px 20px}.box{border-radius:16px;padding:30px 24px 24px}#msg{font-size:18px}#language{top:20px;right:20px}}@media (prefers-reduced-motion:reduce){#pwd,#unlock,#toggle-password{transition:none}}</style></head><body><select id=language aria-label=Language><option value=en lang=en>English</option><option value=zh-CN lang=zh-CN>简体中文</option></select><main><div class=box><header><p id=msg role=status aria-live=polite>This page is password protected.</p></header><form><div class=password-row><input type=password id=pwd name=pwd aria-label=Password placeholder=Password autocomplete=current-password spellcheck=false disabled> <button id=toggle-password type=button aria-label="Show password" aria-pressed=false disabled>Show</button></div><input id=unlock type=submit value=Unlock disabled></form></div></main><pre class="hidden" data-i="2e+6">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</pre></body></html>
