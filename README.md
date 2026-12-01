@@ -1,6 +1,6 @@
 # Merge Haven
 
-[Play online](https://fionviber.github.io/WebMH/)
+[Play online](https://webmh.pages.dev/)
 
 New players start in English. Simplified Chinese is available in Settings > Language.
 
